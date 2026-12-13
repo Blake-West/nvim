@@ -7,6 +7,24 @@ return {
         if file:match('/%.tmp/') or file:match('/tmp/') then
           return false
         end
+
+        local gs = require('gitsigns')
+        local function map(lhs, rhs, desc)
+          vim.keymap.set('n', lhs, rhs, { buffer = bufnr, desc = desc, expr = true })
+        end
+
+        -- ]c / [c jump between hunks. In a diff buffer these are vim builtins,
+        -- so we fall through to them there and use gitsigns elsewhere.
+        map(']c', function()
+          if vim.wo.diff then return ']c' end
+          vim.schedule(function() gs.nav_hunk('next') end)
+          return '<Ignore>'
+        end, 'Gitsigns: next hunk')
+        map('[c', function()
+          if vim.wo.diff then return '[c' end
+          vim.schedule(function() gs.nav_hunk('prev') end)
+          return '<Ignore>'
+        end, 'Gitsigns: prev hunk')
       end,
       signs = {
         add          = { text = '┃' },

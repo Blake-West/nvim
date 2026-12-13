@@ -15,6 +15,20 @@ wk.add({
   { "<leader>x", function() _G.close_buffer() end, desc = "Close current tab" },
   { "<leader>X", function() _G.close_all_buffers() end, desc = "Close all tabs" },
   { "<leader>gb", "<Cmd>Gitsigns toggle_current_line_blame<CR>", desc = "Toggle git blame" },
+
+  { "<leader>o", group = "Obsidian" },
+  { "<leader>on", "<Cmd>Obsidian new<CR>", desc = "New note" },
+  { "<leader>oq", "<Cmd>Obsidian quick_switch<CR>", desc = "Quick switch note" },
+  { "<leader>os", "<Cmd>Obsidian search<CR>", desc = "Search vault" },
+  { "<leader>ob", "<Cmd>Obsidian backlinks<CR>", desc = "Backlinks" },
+  { "<leader>ot", "<Cmd>Obsidian today<CR>", desc = "Today's daily note" },
+  { "<leader>oy", "<Cmd>Obsidian yesterday<CR>", desc = "Yesterday's daily note" },
+  { "<leader>oT", "<Cmd>Obsidian template<CR>", desc = "Insert template" },
+  { "<leader>og", "<Cmd>Obsidian tags<CR>", desc = "Browse tags" },
+  { "<leader>oc", "<Cmd>Obsidian toc<CR>", desc = "Table of contents" },
+  { "<leader>op", "<Cmd>Obsidian paste_img<CR>", desc = "Paste image" },
+  { "<leader>or", "<Cmd>Obsidian rename<CR>", desc = "Rename note" },
+  { "<leader>oo", "<Cmd>Obsidian open<CR>", desc = "Open in Obsidian app" },
 })
 
 -- Terminal mappings
